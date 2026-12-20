@@ -20,6 +20,11 @@ jobs:
           name: coverage-3.14.10-engie_be
           path: coverage.xml
           retention-days: 1
+      - uses: actions/upload-artifact@v7.0.2
+        with:
+          name: coverage-extra
+          path: coverage.xml
+          retention-days: 1
   lint:
     name: lint / ${{ matrix.trial }} / ${{ matrix.variant }}
     runs-on: ubuntu-26.04
@@ -73,7 +78,7 @@ jobs:
       - name: Download all coverage artifacts
         uses: actions/download-artifact@v8.0.2
         with:
-          pattern: coverage-*
+          pattern: ${{ matrix.suite == 'full' && 'coverage-*' || 'coverage-3.14.10-*' }}
       - name: Upload coverage to Codecov (dry run)
         uses: codecov/codecov-action@v7.1.1
         with:
@@ -83,7 +88,13 @@ jobs:
       - name: Check input equivalence
         run: |
           test "$(git rev-parse HEAD)" = "$CORE_SHA"
-          git ls-files -z | sha256sum
-          git ls-files | wc -l
-          sha256sum codecov.yml coverage-*/coverage.xml
+          git ls-files -z | sha256sum | grep '^c9c01e8b42c7d584cddf286ad1b88b0615ef9c415de4933a6e4397c7cc2df149'
+          sha256sum codecov.yml | grep '^443c50cff233aa6fffbb7a4914f091d25e90f9fb2ddd81821fd30ece4f927f15'
+          shopt -s nullglob
+          files=(coverage-*/coverage.xml)
+          if [ -f coverage.xml ]; then files+=(coverage.xml); fi
+          test "${#files[@]}" -eq "${{ matrix.suite == 'full' && 2 || 1 }}"
+          for f in "${files[@]}"; do
+            sha256sum "$f" | grep '^33327e2e8132acf5bbc299e57f66ee5f7fd68d9828a69845a37fb8d63d74f680'
+          done
           find . -type f -not -path './.git/*' | wc -l
