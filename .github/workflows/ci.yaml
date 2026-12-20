@@ -1,0 +1,89 @@
+name: Compare Core CI jobs
+on:
+  push:
+    branches: [ci/benchmark-5532f007]
+permissions:
+  contents: read
+env:
+  CORE_SHA: 5532f0077291e0f97f39dcd255866081d9d32683
+jobs:
+  report:
+    name: Prepare public ENGIE coverage fixture
+    runs-on: ubuntu-26.04
+    steps:
+      - name: Restore coverage XML from Core run 49398045935
+        run: |
+          echo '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' | base64 -d | gzip -d > coverage.xml
+          sha256sum coverage.xml
+      - uses: actions/upload-artifact@v7.0.2
+        with:
+          name: coverage-3.14.10-engie_be
+          path: coverage.xml
+          retention-days: 1
+  lint:
+    name: lint / ${{ matrix.trial }} / ${{ matrix.variant }}
+    runs-on: ubuntu-26.04
+    strategy:
+      fail-fast: false
+      matrix:
+        trial: [1, 2, 3, 4, 5]
+        variant: [root, combined, devfile, hassfest]
+        include:
+          - variant: root
+            files: Dockerfile
+          - variant: devfile
+            files: Dockerfile.dev
+          - variant: hassfest
+            files: script/hassfest/docker/Dockerfile
+          - variant: combined
+            files: Dockerfile Dockerfile.dev script/hassfest/docker/Dockerfile
+    steps:
+      - name: Check out code from GitHub
+        uses: actions/checkout@v7.0.1
+        with:
+          repository: home-assistant/core
+          ref: ${{ env.CORE_SHA }}
+          persist-credentials: false
+      - name: Register hadolint problem matcher
+        run: echo "::add-matcher::.github/workflows/matchers/hadolint.json"
+      - name: Check Dockerfiles
+        uses: hadolint/hadolint-action@v3.5.0
+        with:
+          dockerfile: ${{ matrix.files }}
+          no-color: true
+  coverage:
+    name: coverage / ${{ matrix.trial }} / ${{ matrix.suite }} / ${{ matrix.checkout }}
+    needs: report
+    runs-on: ubuntu-26.04
+    strategy:
+      fail-fast: false
+      matrix:
+        trial: [1, 2, 3, 4, 5]
+        suite: [partial, full]
+        checkout: [standard, sparse]
+    steps:
+      - name: Check out code from GitHub
+        uses: actions/checkout@v7.0.1
+        with:
+          repository: home-assistant/core
+          ref: ${{ env.CORE_SHA }}
+          persist-credentials: false
+          sparse-checkout: ${{ matrix.checkout == 'sparse' && '/codecov.yml' || '' }}
+          sparse-checkout-cone-mode: ${{ matrix.checkout == 'standard' }}
+      - name: Download all coverage artifacts
+        uses: actions/download-artifact@v8.0.2
+        with:
+          pattern: coverage-*
+      - name: Upload coverage to Codecov (dry run)
+        uses: codecov/codecov-action@v7.1.1
+        with:
+          fail_ci_if_error: true
+          dry_run: true
+          flags: ${{ matrix.suite == 'full' && 'full-suite' || '' }}
+      - name: Check input equivalence
+        run: |
+          test "$(git rev-parse HEAD)" = "$CORE_SHA"
+          git ls-files -z | sha256sum
+          git ls-files | wc -l
+          sha256sum codecov.yml coverage-*/coverage.xml
+          find . -type f -not -path './.git/*' | wc -l
